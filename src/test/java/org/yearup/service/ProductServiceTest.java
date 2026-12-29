@@ -32,8 +32,7 @@ public class ProductServiceTest
     }
 
     @Test
-    public void search_shouldFilterByMinPrice()
-    {
+    public void search_shouldFilterByMinPrice() {
         //arrange: create sample products
         Product product1 = new Product();
         product1.setPrice(new BigDecimal("50.00"));
@@ -54,6 +53,31 @@ public class ProductServiceTest
         //assert: check that the correct products are returned
         assertEquals(List.of(product2, product3), actual);
     }
+
+    @Test
+    public void search_shouldFilterByMaxPrice() {
+        //arrange: create sample products
+        Product product1 = new Product();
+        product1.setPrice(new BigDecimal("50.00"));
+
+        Product product2 = new Product();
+        product2.setPrice(new BigDecimal("100.00"));
+
+        Product product3 = new Product();
+        product3.setPrice(new BigDecimal("200.00"));
+
+        when(productRepository.findAll())
+                .thenReturn(List.of(product1, product2, product3));
+
+        //act: search for products costing $100 or less
+        List<Product> actual = productService.search(
+                null, null, new BigDecimal("100.00"), null);
+
+        //assert: check that the correct products are returned
+        assertEquals(List.of(product1, product2), actual);
+    }
+
+
 
 
 
