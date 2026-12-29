@@ -69,12 +69,39 @@ public class ProductServiceTest
         when(productRepository.findAll())
                 .thenReturn(List.of(product1, product2, product3));
 
-        //act: search for products costing $100 or less
+        //Act: search for products costing $100 or less
         List<Product> actual = productService.search(
                 null, null, new BigDecimal("100.00"), null);
 
         //assert: check that the correct products are returned
         assertEquals(List.of(product1, product2), actual);
+    }
+
+    @Test
+    public void search_shouldFilterBySubCategory(){
+
+        //instead os setting price, now it is subcategories
+
+        //1. arrange: creates products with different subcategories
+        Product product1 = new Product();
+        product1.setSubCategory("Black");
+
+        Product product2 = new Product();
+        product2.setSubCategory("White");
+
+        Product product3 = new Product();
+        product3.setSubCategory("Black");
+
+        when(productRepository.findAll())
+                .thenReturn(List.of(product1, product2, product3));
+
+
+        //2. act: search for products in the Black subcategory
+        List<Product> actual = productService.search(
+                null, null, null, "Black");
+
+        //3. assert: check that correct products are returned
+        assertEquals(List.of(product1, product3), actual);
     }
 
 
