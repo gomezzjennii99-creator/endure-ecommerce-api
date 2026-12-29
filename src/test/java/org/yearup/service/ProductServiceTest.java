@@ -4,6 +4,16 @@ import org.yearup.repository.ProductRepository;
 import org.junit.jupiter.api.BeforeEach;
 
 import static org.mockito.Mockito.mock;
+
+import org.yearup.models.Product;
+import org.junit.jupiter.api.Test;
+import java.math.BigDecimal;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.Mockito.when;
+
+
 public class ProductServiceTest
 {
     //declares the repository and service needed for tests
@@ -20,6 +30,33 @@ public class ProductServiceTest
         //creates a real service, give it the mock repository to test the actual business logic independently
         productService = new ProductService(productRepository);
     }
+
+    @Test
+    public void search_shouldFilterByMinPrice()
+    {
+        //arrange: create sample products
+        Product product1 = new Product();
+        product1.setPrice(new BigDecimal("50.00"));
+
+        Product product2 = new Product();
+        product2.setPrice(new BigDecimal("100.00"));
+
+        Product product3 = new Product();
+        product3.setPrice(new BigDecimal("200.00"));
+
+        when(productRepository.findAll())
+                .thenReturn(List.of(product1, product2, product3));
+
+        //act: search for products costing $100 or more
+        List<Product> actual = productService.search(
+                null, new BigDecimal("100.00"), null, null);
+
+        //assert: check that the correct products are returned
+        assertEquals(List.of(product2, product3), actual);
+    }
+
+
+
 }
 
 
