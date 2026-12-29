@@ -11,12 +11,25 @@ import org.yearup.service.ProductService;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.beans.factory.annotation.Autowired;
+
 // add the annotations to make this a REST controller
 // add the annotation to make this controller the endpoint for the following url
-    // http://localhost:8080/categories
+// http://localhost:8080/categories
 // add annotation to allow cross site origin requests
-public class CategoriesController
-{
+
+/*
+@RestController	 - makes this class a REST controller
+@RequestMapping	 - sets the base URL to /categories
+@CrossOrigin	 - allows the frontend to communicate with API */
+
+@RestController
+@RequestMapping("/categories")
+@CrossOrigin
+public class CategoriesController {
     private CategoryService categoryService;
     private ProductService productService;
 
