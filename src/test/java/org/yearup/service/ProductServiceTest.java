@@ -104,6 +104,41 @@ public class ProductServiceTest
         assertEquals(List.of(product1, product3), actual);
     }
 
+    @Test
+    public void search_shouldFilterByMultipleConditions() {
+        // this time both set price and set subcategory
+
+        // Arrange
+        Product product1 = new Product();
+        product1.setSubCategory("Black");
+        product1.setPrice(new BigDecimal("50.00"));
+
+        Product product2 = new Product();
+        product2.setSubCategory("Black");
+        product2.setPrice(new BigDecimal("100.00"));
+
+        Product product3 = new Product();
+        product3.setSubCategory("White");
+        product3.setPrice(new BigDecimal("100.00"));
+
+        Product product4 = new Product();
+        product4.setSubCategory("Black");
+        product4.setPrice(new BigDecimal("200.00"));
+
+        when(productRepository.findAll())
+                .thenReturn(List.of(product1, product2, product3, product4));
+
+        // Act
+        List<Product> actual = productService.search(
+                null, new BigDecimal("75.00"), new BigDecimal("150.00"), "Black");
+
+        // Assert
+        assertEquals(List.of(product2), actual);
+    }
+
+
+
+
 
 
 
