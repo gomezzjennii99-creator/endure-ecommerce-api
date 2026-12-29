@@ -9,6 +9,7 @@ import org.yearup.models.Product;
 import org.junit.jupiter.api.Test;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.when;
@@ -134,6 +135,30 @@ public class ProductServiceTest
 
         // Assert
         assertEquals(List.of(product2), actual);
+    }
+
+
+    @Test
+    public void update_shouldUpdateStock() {
+        //arrange: create the existing product
+        Product existing = new Product();
+        existing.setStock(50);
+
+        //creates the product with the updated stock
+        Product updated = new Product();
+        updated.setStock(75);
+
+        when(productRepository.findById(1))
+                .thenReturn(Optional.of(existing));
+
+        when(productRepository.save(existing))
+                .thenReturn(existing);
+
+        //act: update the product
+        Product actual = productService.update(1, updated);
+
+        //assert: verify the stock was updated
+        assertEquals(75, actual.getStock());
     }
 
 
