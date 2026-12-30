@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.ShoppingCart;
 import org.yearup.repository.ShoppingCartRepository;
+import org.springframework.transaction.annotation.Transactional;
 
 import org.yearup.models.CartItem;
 import org.yearup.models.ShoppingCartItem;
@@ -111,6 +112,17 @@ public class ShoppingCartService
         item.setQuantity(quantity);
         shoppingCartRepository.save(item);
 
+        return getByUserId(userId);
+    }
+
+    //method clears all items from the user's shopping cart
+    @Transactional
+    public ShoppingCart clearCart(int userId)
+    {
+        //deletes all cart items belonging to this user
+        shoppingCartRepository.deleteByUserId(userId);
+
+        //returns the empty shopping cart
         return getByUserId(userId);
     }
 
