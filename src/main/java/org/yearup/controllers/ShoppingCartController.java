@@ -83,5 +83,21 @@ public class ShoppingCartController
 
     // add a DELETE method to clear all products from the current users cart
     // https://localhost:8080/cart  - return the (now empty) cart so the front end can refresh it (200 OK)
+    //handles the DELETE request to clear the shopping cart
+    @DeleteMapping
+    public ShoppingCart clearCart(Principal principal)
+    {
+        //gets the username of the currently logged-in user
+        String userName = principal.getName();
+
+        //finds the user in the database using their username
+        User user = userService.getByUserName(userName);
+
+        //gets the user's ID so we know which cart to clear
+        int userId = user.getId();
+
+        //calls the service to remove all items and return the empty cart
+        return shoppingCartService.clearCart(userId);
+    }
 
 }

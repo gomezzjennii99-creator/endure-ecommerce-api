@@ -115,14 +115,14 @@ public class ShoppingCartService
         return getByUserId(userId);
     }
 
-    //method clears all items from the user's shopping cart
+    //method removes all items from a specific user's shopping cart
     @Transactional
     public ShoppingCart clearCart(int userId)
     {
-        //deletes all cart items belonging to this user
+        //uses the user's ID to delete only their cart items from the database
         shoppingCartRepository.deleteByUserId(userId);
 
-        //returns the empty shopping cart
+        //gets the updated cart, which should now be empty
         return getByUserId(userId);
     }
 
