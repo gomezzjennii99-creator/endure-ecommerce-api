@@ -7,13 +7,25 @@ import org.yearup.service.UserService;
 
 import java.security.Principal;
 
+import org.springframework.web.bind.annotation.*;
+
 // convert this class to a REST controller
 // only logged in users should have access to these actions
+@RestController
+@RequestMapping("/cart")
+@CrossOrigin
 public class ShoppingCartController
 {
     // a shopping cart controller depends on the service layer
     private ShoppingCartService shoppingCartService;
     private UserService userService;
+
+    //constructor :
+    public ShoppingCartController(ShoppingCartService shoppingCartService, UserService userService)
+    {
+        this.shoppingCartService = shoppingCartService;
+        this.userService = userService;
+    }
 
 
 
