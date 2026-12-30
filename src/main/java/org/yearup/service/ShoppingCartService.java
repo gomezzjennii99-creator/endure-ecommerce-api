@@ -1,6 +1,8 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.ShoppingCart;
 import org.yearup.repository.ShoppingCartRepository;
 
@@ -81,6 +83,32 @@ public class ShoppingCartService
         }
 
         //saves changes to the database
+        shoppingCartRepository.save(item);
+
+        return getByUserId(userId);
+    }
+
+    //method updates the quantity of an existing cart item
+    public ShoppingCart updateQuantity(int userId, int productId, int quantity)
+    {
+        //finds the product in the user's cart
+        CartItem item = shoppingCartRepository
+                .findByUserIdAndProductId(userId, productId);
+
+        //returns 404 if the item is not in the cart
+        if (item == null)
+        {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Cart item not found");
+        }
+
+        //makes sure the quantity is valid
+        if (quantity < 1)
+        {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid quantity");
+        }
+
+        //updates and save the new quantity
+        item.setQuantity(quantity);
         shoppingCartRepository.save(item);
 
         return getByUserId(userId);
