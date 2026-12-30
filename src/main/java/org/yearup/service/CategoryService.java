@@ -55,6 +55,9 @@ public class CategoryService
 
     public void delete(int categoryId)
     {
+        // check if the category exists before deleting
+        getById(categoryId);
         // delete category
+        categoryRepository.deleteById(categoryId);
     }
 }
