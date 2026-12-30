@@ -3,6 +3,7 @@ package org.yearup.controllers;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.yearup.models.ShoppingCart;
+import org.yearup.models.ShoppingCartItem;
 import org.yearup.models.User;
 import org.yearup.service.ShoppingCartService;
 import org.yearup.service.UserService;
@@ -50,7 +51,8 @@ public class ShoppingCartController
     // add a POST method to add a product to the cart - the url should be
     // https://localhost:8080/cart/products/15  (15 is the productId to be added)
     // return the updated cart with status 201 Created
-    // Adds a product to the logged-in user's cart
+
+    //adds a product to the logged-in user's cart
     @PostMapping("/products/{productId}")
     @ResponseStatus(HttpStatus.CREATED)
     public ShoppingCart addProduct(@PathVariable int productId, Principal principal)
@@ -66,6 +68,17 @@ public class ShoppingCartController
     // add a PUT method to update an existing product in the cart - the url should be
     // https://localhost:8080/cart/products/15  (15 is the productId to be updated)
     // the BODY should be a ShoppingCartItem - quantity is the only value that will be updated; return the cart (200 OK)
+    //updates the quantity of a product in the user's cart
+    @PutMapping("/products/{productId}")
+    public ShoppingCart updateQuantity(@PathVariable int productId,
+                                       @RequestBody ShoppingCartItem item,
+                                       Principal principal)
+    {
+        User user = userService.getByUserName(principal.getName());
+
+        return shoppingCartService.updateQuantity(
+                user.getId(), productId, item.getQuantity());
+    }
 
 
     // add a DELETE method to clear all products from the current users cart
