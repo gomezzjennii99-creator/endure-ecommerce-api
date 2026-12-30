@@ -30,30 +30,48 @@ import org.springframework.beans.factory.annotation.Autowired;
 @RequestMapping("/categories")
 @CrossOrigin
 public class CategoriesController {
+
     private CategoryService categoryService;
     private ProductService productService;
 
 
     // create an Autowired constructor to inject the categoryService and productService
 
-    // add the appropriate annotation for a get action
-    public List<Category> getAll()
+    //Inject the services needed by the controller
+    /*
+     @Autowired — tells Spring to provide the required services
+    this.categoryService — refers to the controller's instance variable
+    categoryService — refers to the service passed into the constructor */
+    @Autowired
+    public CategoriesController(CategoryService categoryService,
+                                ProductService productService)
     {
-        // find and return all categories
-        return null;
+        this.categoryService = categoryService;
+        this.productService = productService;
     }
 
     // add the appropriate annotation for a get action
+    @GetMapping
+    public List<Category> getAll()
+    
+    {
+        // find and return all categories
+        return categoryService.getAllCategories();
+    }
+
+    // add the appropriate annotation for a get action
+    @GetMapping("/{id}")
     public Category getById(@PathVariable int id)
     {
-        // get the category by id
-        return null;
+        // get the category by idi
+        return categoryService.getById(id);
     }
+
 
     // the url to return all products in category 1 would look like this
     // https://localhost:8080/categories/1/products
     @GetMapping("{categoryId}/products")
-    public List<Product> getProductsById(@PathVariable int categoryId)
+    public List<Product> getCategoryById(@PathVariable int categoryId)
     {
         // get a list of product by categoryId
         return null;
