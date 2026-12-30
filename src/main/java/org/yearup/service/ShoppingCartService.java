@@ -54,5 +54,37 @@ public class ShoppingCartService
         return cart;
     }
 
-    // add additional methods here
+    // add additional methods here:
+
+    //method adds a product to the user's cart
+    public ShoppingCart addProduct(int userId, int productId)
+    {
+        //makes sure the product exists
+        productService.getById(productId);
+
+        //checks if the product is already in the cart
+        CartItem item = shoppingCartRepository
+                .findByUserIdAndProductId(userId, productId);
+
+        if (item == null)
+        {
+            //adds a new product with a quantity of 1
+            item = new CartItem();
+            item.setUserId(userId);
+            item.setProductId(productId);
+            item.setQuantity(1);
+        }
+        else
+        {
+            //increases the existing quantity by 1
+            item.setQuantity(item.getQuantity() + 1);
+        }
+
+        //saves changes to the database
+        shoppingCartRepository.save(item);
+
+        return getByUserId(userId);
+    }
+
+
 }
