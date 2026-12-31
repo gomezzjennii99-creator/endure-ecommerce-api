@@ -220,3 +220,42 @@ VALUES  ('Laptop', 999.99, 1, 'A high-performance laptop for work and entertainm
 INSERT INTO shopping_cart (user_id, product_id, quantity)
 VALUES  (3, 8, 1),
         (3, 10, 1);
+
+-- ENDURE categories
+INSERT INTO categories (category_id, name, description)
+VALUES
+    (6, 'Running', 'Gear for daily runs, endurance training, and race day.'),
+    (7, 'Cycling', 'Cycling equipment for training and long-distance rides.'),
+    (8, 'Swimming', 'Essential swimming gear for pool and open-water training.'),
+    (9, 'Triathlon Accessories', 'Accessories for triathlon training, transitions, and race day.');
+
+-- ENDURE products
+INSERT INTO products
+(name, price, category_id, description, subcategory, image_url, stock, featured)
+VALUES
+
+-- Running
+('Endure Running Shoes', 89.99, 6, 'Lightweight running shoes designed for long-distance training.', 'Footwear', 'running-shoes.jpg', 25, 1),
+('Endure Running Belt', 24.99, 6, 'Adjustable running belt for carrying essentials.', 'Accessories', 'running-belt.jpg', 40, 0),
+('Endure Running Shorts', 34.99, 6, 'Breathable running shorts designed for comfort and movement.', 'Apparel', 'running-shorts.jpg', 30, 0),
+
+-- Cycling
+('Endure Cycling Helmet', 59.99, 7, 'Lightweight cycling helmet with adjustable fit and ventilation.', 'Equipment', 'cycling-helmet.jpg', 20, 1),
+('Endure Cycling Jersey', 44.99, 7, 'Breathable cycling jersey with rear storage pockets.', 'Apparel', 'cycling-jersey.jpg', 30, 0),
+('Endure Cycling Gloves', 19.99, 7, 'Padded cycling gloves for comfort and improved grip.', 'Accessories', 'cycling-gloves.jpg', 35, 0),
+('Fuji Sportif 2.3 Road Bike', 899.99, 7, 'Lightweight aluminum road bike designed for endurance rides and long-distance training.', 'Equipment', 'fuji-sportif.jpg', 10, 1),
+('Canyon Endurace AllRoad', 1499.00, 7, 'Versatile endurance bike with hydraulic disc brakes and Shimano CUES shifting.', 'Equipment', 'canyon-endurace.jpg', 8, 1),
+('Padded Cycling Shorts', 49.99, 7, 'Breathable padded cycling shorts designed for comfort during long rides.', 'Apparel', 'cycling-shorts.jpg', 30, 0),
+('Clipless Cycling Shoes', 119.99, 7, 'Performance cycling shoes designed for efficient pedaling and secure pedal connection.', 'Footwear', 'cycling-shoes.jpg', 20, 0),
+
+-- Swimming
+('Endure Swimming Goggles', 24.99, 8, 'Anti-fog swimming goggles with an adjustable strap.', 'Equipment', 'swimming-goggles.jpg', 40, 1),
+('Endure Swim Cap', 9.99, 8, 'Comfortable silicone swim cap for daily training.', 'Accessories', 'swim-cap.jpg', 50, 0),
+('Endure Kickboard', 19.99, 8, 'Swimming kickboard for practicing kicking technique.', 'Equipment', 'kickboard.jpg', 25, 0),
+
+-- Triathlon Accessories
+('Endure Race Belt', 14.99, 9, 'Adjustable race belt for securing race numbers.', 'Accessories', 'race-belt.jpg', 40, 0),
+('Endure Transition Bag', 69.99, 9, 'Spacious transition bag for organizing triathlon gear.', 'Equipment', 'transition-bag.jpg', 20, 1),
+('Endure Hydration Bottle', 16.99, 9, 'Reusable hydration bottle for endurance training.', 'Hydration', 'hydration-bottle.jpg', 45, 0);
+
+
